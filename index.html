@@ -1,0 +1,622 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova Solutions | AI Customer Support</title>
+  <meta name="description" content="AI Customer Support for modern businesses with intelligent automation, analytics and 24/7 service." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="load-screen" id="loadScreen">
+    <div class="loader-wrap">
+      <div class="loader-ring"></div>
+      <p>Initializing TechNova AI experience...</p>
+    </div>
+  </div>
+
+  <div class="cursor" id="customCursor"></div>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="notification-panel" id="notificationPanel"></div>
+
+  <header class="topbar" id="topbar">
+    <nav class="navbar container">
+      <a href="#home" class="brand">
+        <span class="brand-mark">TN</span>
+        <div>
+          <strong>TechNova</strong>
+          <small>Solutions</small>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="mode-toggle" id="modeToggle" aria-label="Toggle dark light mode">🌙</button>
+        <button class="btn btn-outline" id="openLoginBtn">Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI Customer Support Platform</span>
+          <h1 class="hero-title">
+            <span class="typing-text" id="typingText">AI Customer Support For Modern Businesses</span>
+          </h1>
+          <p class="hero-description">Empower your service team with intelligent automation, instant answers, and premium customer experiences across every channel.</p>
+          <div class="hero-actions">
+            <a href="#dashboard" class="btn btn-primary">Get Started</a>
+            <a href="#chat" class="btn btn-secondary">Live Demo</a>
+          </div>
+          <div class="hero-stat-panel glass-panel">
+            <div>
+              <strong>24/7 AI Assistance</strong>
+              <span>Response time under 3 seconds</span>
+            </div>
+            <div>
+              <strong>98.7%</strong>
+              <span>Customer satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-card glass-panel">
+            <div class="chat-header">
+              <div class="avatar neon-ring"></div>
+              <div>
+                <h4>Nova</h4>
+                <span>AI Support Bot</span>
+              </div>
+            </div>
+            <div class="chat-body" id="chatPreview">
+              <div class="bubble bot">
+                Welcome to TechNova. Ask me anything about our platform.
+              </div>
+              <div class="bubble user">How can I contact support?</div>
+              <div class="bubble bot">You can reach us 24/7 by email, live chat, or direct line.</div>
+            </div>
+            <div class="chat-meta">
+              <span>Smart AI assistant</span>
+              <div class="dot-grid"></div>
+            </div>
+          </div>
+          <div class="hero-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container section-header">
+        <span>Platform Capabilities</span>
+        <h2>Built for teams that need speed, intelligence, and reliability.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card glass-panel animate-up">
+          <h3>AI Live Chat</h3>
+          <p>Engage customers instantly with a conversational assistant trained for your brand.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-1">
+          <h3>Smart Auto Replies</h3>
+          <p>Automate repeat workflows and reduce wait times with intelligent responses.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-2">
+          <h3>Voice Recognition</h3>
+          <p>Use voice-enabled input for seamless support experiences across devices.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-3">
+          <h3>Customer Analytics</h3>
+          <p>Track conversation trends, sentiment, and performance in real-time.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-4">
+          <h3>Ticket Management</h3>
+          <p>Manage inquiries, assign tickets, and streamline resolution workflows.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-5">
+          <h3>Multi-language Support</h3>
+          <p>Support global customers with AI-powered translations and localized replies.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-6">
+          <h3>24/7 Automated Assistance</h3>
+          <p>Deliver continuous support without downtime or staffing constraints.</p>
+        </article>
+        <article class="feature-card glass-panel animate-up delay-7">
+          <h3>Secure Cloud Storage</h3>
+          <p>Keep customer data encrypted, compliant, and accessible on-demand.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dashboard-preview" id="dashboard">
+      <div class="container dashboard-grid">
+        <div class="dashboard-panel glass-panel">
+          <div class="dashboard-header">
+            <div>
+              <span>Admin Dashboard</span>
+              <h2>Live metrics for CX operations</h2>
+            </div>
+            <div class="clock" id="dashboardClock">00:00</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card glass-panel">
+              <span>Total users</span>
+              <strong id="counterUsers">28.4K</strong>
+            </div>
+            <div class="metric-card glass-panel">
+              <span>Active chats</span>
+              <strong id="counterChats">1.2K</strong>
+            </div>
+            <div class="metric-card glass-panel">
+              <span>Tickets solved</span>
+              <strong id="counterTickets">3.8K</strong>
+            </div>
+            <div class="metric-card glass-panel">
+              <span>Monthly revenue</span>
+              <strong id="counterRevenue">$92K</strong>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-card glass-panel">
+              <h3>Customer satisfaction</h3>
+              <div class="bar-chart">
+                <div class="bar"><span>Support</span><div style="--value:92%"></div></div>
+                <div class="bar"><span>Resolution</span><div style="--value:87%"></div></div>
+                <div class="bar"><span>Retention</span><div style="--value:78%"></div></div>
+              </div>
+            </div>
+            <div class="chart-card glass-panel">
+              <h3>Ticket resolution</h3>
+              <div class="progress-item"><span>Priority issues</span><div><div style="--value:84%"></div></div></div>
+              <div class="progress-item"><span>Service level</span><div><div style="--value:76%"></div></div></div>
+              <div class="progress-item"><span>Automation</span><div><div style="--value:69%"></div></div></div>
+            </div>
+          </div>
+
+          <div class="recent-activity glass-panel">
+            <div class="activity-head"><h3>Recent customer activity</h3><span>Live updates</span></div>
+            <ul>
+              <li><strong>Emma D.</strong> opened a ticket about billing.</li>
+              <li><strong>Nova AI</strong> resolved a password reset request.</li>
+              <li><strong>Server X</strong> detected high volume on chat channel.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dashboard-visual glass-panel">
+          <div class="visual-panel-header">
+            <h3>Workflow intelligence</h3>
+            <span>Cloud-native monitoring</span>
+          </div>
+          <div class="visualChart"></div>
+          <div class="visual-status">
+            <div><strong>99.9%</strong><span>Uptime</span></div>
+            <div><strong>4.7ms</strong><span>Avg response</span></div>
+            <div><strong>12</strong><span>Live integrations</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section security-center" id="security">
+      <div class="container section-header">
+        <span>Security center</span>
+        <h2>Protect conversations with advanced monitoring.</h2>
+      </div>
+      <div class="security-grid">
+        <div class="glass-panel security-info">
+          <span>Cyber defence</span>
+          <h3>Threat detection and encrypted support operations</h3>
+          <p>Monitor sensitive access, suspicious logins, and real-time incident status from a single command center.</p>
+          <div class="security-metrics">
+            <div><strong>0</strong><span>Critical breaches</span></div>
+            <div><strong>24/7</strong><span>Monitoring</span></div>
+            <div><strong>95%</strong><span>Automated compliance</span></div>
+          </div>
+        </div>
+        <div class="glass-panel security-visual">
+          <div class="encryption-ring"></div>
+          <div class="network-grid">
+            <div class="node"></div>
+            <div class="node"></div>
+            <div class="node"></div>
+            <div class="node"></div>
+          </div>
+          <div class="threat-card">
+            <h4>Active security summary</h4>
+            <ul>
+              <li>Firewall status: <strong>Protected</strong></li>
+              <li>Blocked attacks: <strong>128</strong></li>
+              <li>Secure sessions: <strong>48,712</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section brain-section" id="brain">
+      <div class="container brain-grid">
+        <div class="glass-panel brain-copy">
+          <span>AI brain</span>
+          <h2>Simulated neural processing for intelligent support.</h2>
+          <p>Experience animated predictions, confidence scoring, and performance metrics from our AI engine.</p>
+          <div class="brain-metrics">
+            <div><strong>87%</strong><span>Confidence rate</span></div>
+            <div><strong>132ms</strong><span>Avg response time</span></div>
+            <div><strong>1.7M</strong><span>Training samples</span></div>
+          </div>
+        </div>
+        <div class="glass-panel brain-canvas-card">
+          <canvas id="brainCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section trusted-section" id="trusted">
+      <div class="container section-header">
+        <span>Trusted by</span>
+        <h2>Enterprises across the globe rely on TechNova solutions.</h2>
+      </div>
+      <div class="logo-grid glass-panel">
+        <span>NovaStream</span>
+        <span>Pulse Labs</span>
+        <span>Orion Tech</span>
+        <span>MercureX</span>
+        <span>VeloCore</span>
+        <span>Quantum Edge</span>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container section-header">
+        <span>FAQ</span>
+        <h2>Answers to common AI support questions.</h2>
+      </div>
+      <div class="faq-grid glass-panel">
+        <div class="faq-item">
+          <button type="button">How does AI sentiment analysis work?</button>
+          <p>Nova interprets tone, keywords, and phrasing to classify sentiment and route responses intelligently.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button">Can I customize support workflows?</button>
+          <p>Yes, workflows and reply behavior can be tuned with quick toggles and advanced settings.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button">Is data encrypted end-to-end?</button>
+          <p>All chat traffic and reports are secured with enterprise-grade encryption in transit and at rest.</p>
+        </div>
+        <div class="faq-item">
+          <button type="button">What happens if AI cannot answer?</button>
+          <p>Nova hands off tickets automatically to live agents and generates a support ticket with confidence metrics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="timeline">
+      <div class="container section-header">
+        <span>Our progress</span>
+        <h2>Milestones from launch to global rollout.</h2>
+      </div>
+      <ol class="timeline-list glass-panel">
+        <li><strong>2023</strong><span>Beta release of Nova support suite.</span></li>
+        <li><strong>2024</strong><span>Voice recognition and sentiment analytics introduced.</span></li>
+        <li><strong>2025</strong><span>Expanded to over 50 enterprise customers.</span></li>
+        <li><strong>2026</strong><span>Security center and global service launch.</span></li>
+      </ol>
+    </section>
+
+    <section class="section blog-section" id="blog">
+      <div class="container section-header">
+        <span>Newsroom</span>
+        <h2>Recent product and security updates.</h2>
+      </div>
+      <div class="blog-grid">
+        <article class="blog-card glass-panel">
+          <span>Product</span>
+          <h3>Live Agent Handoff Available</h3>
+          <p>Seamlessly transfer conversations from AI to support teams with zero friction.</p>
+        </article>
+        <article class="blog-card glass-panel">
+          <span>Security</span>
+          <h3>Encryption Pipeline Live</h3>
+          <p>All messages now move through a secure pipeline with threat monitoring and audit logs.</p>
+        </article>
+        <article class="blog-card glass-panel">
+          <span>Insights</span>
+          <h3>Analytics Dashboard Upgrade</h3>
+          <p>New heatmaps and performance charts help you understand customer experience at a glance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="container section-header">
+        <span>Team</span>
+        <h2>Meet the experts behind the platform.</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card glass-panel">
+          <div class="team-placeholder"></div>
+          <h3>Kristos Heqimi</h3>
+          <span>Head of AI</span>
+        </div>
+        <div class="team-card glass-panel">
+          <div class="team-placeholder"></div>
+          <h3>Endi Shkreta</h3>
+          <span>Security Director</span>
+        </div>
+        <div class="team-card glass-panel">
+          <div class="team-placeholder"></div>
+          <h3>Elfjon Hysa</h3>
+          <span>Customer Experience</span>
+        </div>
+        <div class="team-card glass-panel">
+          <div class="team-placeholder"></div>
+          <h3>Aron Cena</h3>
+          <span>Product Ops</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chat-section" id="chat">
+      <div class="container section-header">
+        <span>Live AI Demo</span>
+        <h2>Talk with Nova and experience the support engine.</h2>
+      </div>
+      <div class="chat-shell glass-panel">
+        <aside class="chat-sidebar">
+          <div class="profile-card glass-panel">
+            <div class="profile-avatar"></div>
+            <div>
+              <strong>Elly Novak</strong>
+              <span>Premium account</span>
+            </div>
+          </div>
+          <div class="quick-questions glass-panel">
+            <h4>Suggested prompts</h4>
+            <button data-question="How can I contact support?">How can I contact support?</button>
+            <button data-question="What are your business plans?">What are your business plans?</button>
+            <button data-question="How secure is the platform?">How secure is the platform?</button>
+          </div>
+          <div class="voice-panel glass-panel">
+            <button id="voiceBtn" class="btn btn-outline">🎙 Voice assistant</button>
+            <div class="waveform"></div>
+            <span id="voiceStatus">Tap to speak</span>
+          </div>
+          <div class="file-drop" id="fileDrop">Drag files here or click to upload</div>
+          <input type="file" id="fileUpload" multiple hidden />
+          <div class="customization-panel glass-panel">
+            <h4>Chat settings</h4>
+            <label class="switch">Auto-reply
+              <input type="checkbox" id="autoReplyToggle" checked>
+              <span class="slider"></span>
+            </label>
+            <label class="switch">Smart routing
+              <input type="checkbox" id="smartSuggestToggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="chat-window">
+          <div class="chat-actions top-row">
+            <input type="text" id="chatSearch" placeholder="Search chat history..." autocomplete="off" />
+            <button id="downloadBtn" class="btn btn-secondary">Download Report</button>
+          </div>
+          <div class="chat-history" id="chatHistory"></div>
+          <div class="rating-panel hidden" id="ratingPanel">
+            <span>Rate your support experience</span>
+            <div class="rating-stars">
+              <button data-rating="1">★</button>
+              <button data-rating="2">★</button>
+              <button data-rating="3">★</button>
+              <button data-rating="4">★</button>
+              <button data-rating="5">★</button>
+            </div>
+          </div>
+          <div class="chat-actions bottom-row">
+            <input type="text" id="chatInput" placeholder="Ask Nova a question..." autocomplete="off" />
+            <button id="sendBtn" class="btn btn-primary">Send</button>
+          </div>
+          <div class="speed-meter glass-panel">
+            <span>AI response speed</span>
+            <strong id="speedValue">132 ms</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container section-header">
+        <span>Pricing plans</span>
+        <h2>Choose the support tier that fits your business.</h2>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card glass-panel hover-glow">
+          <span class="plan-label">Starter Plan</span>
+          <strong>$29/mo</strong>
+          <p>Ideal for early teams starting with AI support.</p>
+          <ul>
+            <li>Live chat automation</li>
+            <li>Basic analytics</li>
+            <li>30 daily responses</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-primary">Choose Plan</button>
+        </article>
+        <article class="pricing-card glass-panel hover-glow featured">
+          <span class="plan-label">Business Plan</span>
+          <strong>$79/mo</strong>
+          <p>Designed for growing businesses with higher demand.</p>
+          <ul>
+            <li>AI auto replies</li>
+            <li>Advanced analytics</li>
+            <li>Unlimited chats</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary">Choose Plan</button>
+        </article>
+        <article class="pricing-card glass-panel hover-glow">
+          <span class="plan-label">Enterprise Plan</span>
+          <strong>$149/mo</strong>
+          <p>Enterprise-grade platform for mission-critical operations.</p>
+          <ul>
+            <li>Custom integrations</li>
+            <li>Dedicated success manager</li>
+            <li>24/7 monitoring</li>
+            <li>Secure cloud storage</li>
+          </ul>
+          <button class="btn btn-primary">Choose Plan</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+      <div class="container section-header">
+        <span>Customer stories</span>
+        <h2>Trusted by modern teams across industries.</h2>
+      </div>
+      <div class="testimonials-slider glass-panel">
+        <div class="testimonial-card active">
+          <div class="reviewer"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="" /><div><strong>Lena Park</strong><span>Operations Lead, NovaWave</span></div></div>
+          <p>"Nova AI transformed our support team. We reduced response time while maintaining a premium customer experience."</p>
+          <div class="rating">★★★★★</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="reviewer"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="" /><div><strong>Marcus Li</strong><span>CEO, Quantum Grid</span></div></div>
+          <p>"The analytics dashboard gives us exact insights into our customer workflows. The UI is modern and easy to adopt."</p>
+          <div class="rating">★★★★★</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="reviewer"><img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="" /><div><strong>Sophia Grant</strong><span>Support Director, Hypernova</span></div></div>
+          <p>"Our multi-language support and voice recognition features helped us scale globally with confidence."</p>
+          <div class="rating">★★★★★</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container section-header">
+        <span>Contact us</span>
+        <h2>Start your AI support transformation today.</h2>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form glass-panel" id="contactForm">
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="your@company.com" required />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="(123) 456-7890" />
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Tell us about your needs." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+        <div class="contact-info glass-panel">
+          <div class="info-row"><strong>Email</strong><span>hello@technova.ai</span></div>
+          <div class="info-row"><strong>Phone</strong><span>+1 800 123 4567</span></div>
+          <div class="info-row"><strong>Location</strong><span>Tirana, Albania</span></div>
+          <div class="info-row"><strong>Status</strong><span>Live support online</span></div>
+          <div class="social-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+            <a href="#">Dribbble</a>
+          </div>
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9485.137351145495!2d19.797317052683324!3d41.327546736694556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1350310e85d30ff5%3A0x2b8dd254606477cd!2sTirana%2C%20Albania!5e0!3m2!1sen!2sus!4v1718500000000!5m2!1sen!2sus" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass-panel">
+    <div class="container footer-grid">
+      <div>
+        <h3>TechNova Solutions</h3>
+        <p>AI-powered customer support built for fast-growing businesses that demand modern, reliable service.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <div class="newsletter">
+          <input type="email" id="newsletterEmail" placeholder="Email address" />
+          <button id="subscribeBtn" class="btn btn-secondary">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TechNova Solutions. All rights reserved.</span>
+      <div class="footer-social"><a href="#">IG</a><a href="#">TW</a><a href="#">LN</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal overlay hidden" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Login / Register</h2>
+        <button class="close-btn" data-close>&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="active" data-tab="login">Login</button>
+        <button data-tab="register">Register</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" class="modal-form active">
+          <label>Email<input type="email" id="loginEmail" required /></label>
+          <label>Password<input type="password" id="loginPassword" required /></label>
+          <button class="btn btn-primary">Sign in</button>
+        </form>
+        <form id="registerForm" class="modal-form">
+          <label>Name<input type="text" id="registerName" required /></label>
+          <label>Email<input type="email" id="registerEmail" required /></label>
+          <label>Password<input type="password" id="registerPassword" required /></label>
+          <div class="password-strength" id="passwordStrength">Strength: weak</div>
+          <button class="btn btn-primary">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay error-page hidden" id="errorPage">
+    <div class="error-card">
+      <h1>404</h1>
+      <p>Looks like you took a wrong turn in the digital grid.</p>
+      <button class="btn btn-primary" id="closeErrorBtn">Return home</button>
+    </div>
+  </div>
+
+  <div class="overlay session-popup hidden" id="sessionPopup">
+    <div class="popup-card">
+      <h3>Session Timeout</h3>
+      <p>Your session is about to expire. Keep working to stay connected to live support.</p>
+      <button class="btn btn-primary" id="extendSessionBtn">Extend Session</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
